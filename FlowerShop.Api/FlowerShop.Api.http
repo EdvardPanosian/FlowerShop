@@ -1,0 +1,26 @@
+@FlowerShop.Api_HostAddress = http://localhost:5110
+
+### Ավելացնել ծաղիկ
+POST {{FlowerShop.Api_HostAddress}}/api/flowers
+Content-Type: application/json
+
+{
+  "name": "Կարմիր վարդ",
+  "type": "Վարդ",
+  "price": 1500,
+  "description": "Երկար ցողունով կարմիր վարդ"
+}
+
+### Դիտել բոլոր ծաղիկները
+GET {{FlowerShop.Api_HostAddress}}/api/flowers
+Accept: application/json
+
+### Ստուգել, որ API-ն մերժում է 0 գինը
+POST {{FlowerShop.Api_HostAddress}}/api/flowers
+Content-Type: application/json
+
+{
+  "name": "Սպիտակ վարդ",
+  "type": "Վարդ",
+  "price": 0
+}
