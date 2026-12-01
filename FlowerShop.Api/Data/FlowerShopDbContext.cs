@@ -1,9 +1,11 @@
 ﻿using FlowerShop.Api.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace FlowerShop.Api.Data;
 
-public class FlowerShopDbContext : DbContext
+public class FlowerShopDbContext : IdentityDbContext<IdentityUser>
 {
     public FlowerShopDbContext(DbContextOptions<FlowerShopDbContext> options)
         : base(options)

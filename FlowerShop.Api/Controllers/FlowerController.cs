@@ -3,6 +3,7 @@ using FlowerShop.Api.DTOs.Flowers;
 using FlowerShop.Api.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace FlowerShop.Api.Controllers;
 
@@ -105,6 +106,7 @@ public class FlowersController : ControllerBase
         return Ok(flower);
     }
 
+    [Authorize(Roles = OwnerAccountSeeder.RoleName)]
     [HttpPost]
     public async Task<ActionResult<FlowerResponse>> CreateFlower(
         [FromBody] CreateFlowerRequest request,

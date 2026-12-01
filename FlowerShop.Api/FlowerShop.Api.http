@@ -11,6 +11,16 @@ Content-Type: application/json
   "description": "Երկար ցողունով կարմիր վարդ"
 }
 
+### Ավելացնել ծաղիկ տիրոջ անունից
+POST {{FlowerShop.Api_HostAddress}}/api/flowers
+Content-Type: application/json
+Authorization:YOUR_ACCESS_TOKEN
+
+{
+  "name": "Սպիտակ վարդ",
+  "type": "Վարդ",
+  "price": 1800
+}
 ### Դիտել բոլոր ծաղիկները
 GET {{FlowerShop.Api_HostAddress}}/api/flowers
 Accept: application/json
@@ -23,4 +33,13 @@ Content-Type: application/json
   "name": "Սպիտակ վարդ",
   "type": "Վարդ",
   "price": 0
+}
+
+### Խանութի տիրոջ մուտք
+POST {{FlowerShop.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "owner@example.com",
+  "password": "YOUR_LOCAL_PASSWORD"
 }
